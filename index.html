@@ -98,7 +98,7 @@ const scores=async()=>{if(document.hidden)return;const day=etd(),q=await Promise
  const ok=q.filter(x=>x.status=='fulfilled');if(!ok.length){$('lu').innerHTML='Scores are not loading right now. Trying again in 30 seconds.';return}GM=ok.flatMap(x=>x.value);show();boxes();
  $('lu').textContent=(GM.length?'':'No NBA, NFL or college football games today. ')+'Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+` from ESPN${GM.length?`, ${GM.length} games`:''}. Can run behind the broadcast.`};
 scores();setInterval(scores,30000);document.addEventListener('visibilitychange',scores);
-fetch('picks.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{LP=L;show();
+fetch('picks.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{LP=L;show();boxes();
  const T=L.filter(p=>p.sport!='CFB'||p.mkt=='prop'),done=T.filter(p=>p.res),D0=L.filter(p=>p.src!='Retired rules').map(p=>p.date).sort().pop(),D=L.filter(p=>p.date==D0);
  $('sub').textContent=done.length?`${done.length} picks graded, ${T.length-done.length} still live. Logged early, graded at real odds, losses left up.`:`${D.length} picks on the ${dd(D0)} card. Logged early, graded at real odds, losses left up.`;
  $('dayh').textContent='The card for '+pd(D0).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
